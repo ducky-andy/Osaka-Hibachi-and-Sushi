@@ -15,9 +15,44 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const dlg = document.body.appendChild(document.createElement('dialog'));
 dlg.onclick = e => { if (e.target === dlg || e.target.tagName === 'BUTTON') dlg.close(); };
 function popup(html) { dlg.innerHTML = html + '<p><button>Close</button></p>'; dlg.showModal(); }
-document.querySelectorAll('.shot').forEach(b => b.onclick = () => {
-  const i = b.querySelector('img'); popup(`<img src="${b.dataset.full}" alt="${i.alt}">`);
+// Lightbox: arrows, keyboard and swipe move through the visible photos
+const shots = [...document.querySelectorAll('.shot')];
+let set = [], at = 0, startX = 0;
+function show(n) {
+  at = (n + set.length) % set.length;
+  const img = set[at].querySelector('img');
+  dlg.innerHTML = `<img src="${set[at].dataset.full}" alt="${img.alt}"><p>${img.alt} (${at + 1} of ${set.length})</p>
+    <div class="chips"><button data-step="-1">Previous</button><button data-step="1">Next</button><button>Close</button></div>`;
+  dlg.querySelectorAll('[data-step]').forEach(b => b.onclick = e => { e.stopPropagation(); show(at + +b.dataset.step); });
+  if (!dlg.open) dlg.showModal();
+}
+const visible = () => shots.filter(s => !s.hidden);
+shots.forEach(s => s.onclick = () => { set = visible(); show(set.indexOf(s)); });
+dlg.addEventListener('keydown', e => {
+  if (!dlg.querySelector('[data-step]')) return;
+  if (e.key === 'ArrowLeft') show(at - 1);
+  if (e.key === 'ArrowRight') show(at + 1);
 });
+dlg.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+dlg.addEventListener('touchend', e => {
+  const move = e.changedTouches[0].clientX - startX;
+  if (dlg.querySelector('[data-step]') && Math.abs(move) > 50) show(at + (move < 0 ? 1 : -1));
+});
+
+// Gallery filters and random photo
+const filters = document.getElementById('filters');
+if (filters) {
+  ['All', ...new Set(shots.map(s => s.dataset.cat))].forEach(c => {
+    const b = document.createElement('button');
+    b.textContent = c; b.setAttribute('aria-pressed', c === 'All');
+    b.onclick = () => {
+      [...filters.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+      shots.forEach(s => s.hidden = c !== 'All' && s.dataset.cat !== c);
+    };
+    filters.appendChild(b);
+  });
+  document.getElementById('surprise').onclick = () => { set = visible(); show(Math.floor(Math.random() * set.length)); };
+}
 
 // Menu page: tabs, search and detail popups
 const list = document.getElementById('list');

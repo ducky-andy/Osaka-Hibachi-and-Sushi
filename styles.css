@@ -46,3 +46,14 @@ footer{text-align:center;padding:2.5rem 5vw;border-top:2px solid var(--red)}
 footer nav,footer p a{margin:0 .5rem}
 address{font-style:normal}
 @media(max-width:700px){.hero,.find{grid-template-columns:1fr}header{flex-direction:column;gap:.3rem}header img{height:36px}}
+/* Gallery */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1rem 0}
+.chips button{padding:.5rem 1rem;font:inherit;background:none;color:var(--rice);border:1px solid #666;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#filters{justify-content:flex-start}
+.gallery{grid-template-columns:repeat(auto-fill,minmax(min(180px,45%),1fr));margin-top:1.5rem}
+.gallery .shot{position:relative;overflow:hidden;color:#fff;font:inherit}
+.shot[hidden]{display:none}
+.gallery span{position:absolute;left:0;right:0;bottom:0;padding:.3rem;background:#000b;font-size:.85rem}
+.gallery img{transition:transform .25s}
+.gallery .shot:hover img,.gallery .shot:focus-visible img{transform:scale(1.06)}
