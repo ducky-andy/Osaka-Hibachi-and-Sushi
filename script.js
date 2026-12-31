@@ -56,22 +56,19 @@ if (filters) {
   document.getElementById('surprise').onclick = () => { set = visible(); show(Math.floor(Math.random() * set.length)); };
 }
 
-// Menu page: tabs, search and detail popups
+// Menu page: tabs and detail popups
 const list = document.getElementById('list');
 if (list) {
-  const search = document.getElementById('search'), tabs = document.getElementById('tabs');
+  const tabs = document.getElementById('tabs');
   let active = 'All';
   const money = p => p === null ? 'Ask us' : '$' + p.toFixed(2);
   function render() {
-    const q = search.value.trim().toLowerCase();
     list.innerHTML = '';
     for (const [cat, items] of Object.entries(MENU)) {
       if (active !== 'All' && active !== cat) continue;
-      const found = items.filter(([n, , , d = '']) => (n + ' ' + cat + ' ' + d).toLowerCase().includes(q));
-      if (!found.length) continue;
       list.insertAdjacentHTML('beforeend', `<h2>${cat}</h2>`);
       if (cat === 'Hibachi') list.insertAdjacentHTML('beforeend', `<p>${hib}</p>`);
-      for (const [name, price, photo, desc = ''] of found) {
+      for (const [name, price, photo, desc = ''] of items) {
         const b = document.createElement('button');
         b.className = 'item';
         b.innerHTML = (photo ? `<img src="assets/${photo}.jpg" alt="" loading="lazy">` : '') + `<span>${name}${/spicy|jalape|sriracha/i.test(name + desc) ? ' <em>Spicy</em>' : ''}<small>${desc}</small></span><b>${money(price)}</b>`;
@@ -80,7 +77,6 @@ if (list) {
         list.appendChild(b);
       }
     }
-    if (!list.children.length) list.textContent = 'No matches. Try another word, like “shrimp”.';
   }
   ['All', ...Object.keys(MENU)].forEach(c => {
     const b = document.createElement('button');
@@ -88,7 +84,6 @@ if (list) {
     b.onclick = () => { active = c; [...tabs.children].forEach(x => x.setAttribute('aria-pressed', x === b)); render(); };
     tabs.appendChild(b);
   });
-  search.oninput = render;
   render();
 }
 
