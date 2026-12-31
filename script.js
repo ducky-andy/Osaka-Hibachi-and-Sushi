@@ -114,8 +114,15 @@ for (let i = 0; i < 7; i++) {
 
 // Brush animations: a red swipe opens each page; strokes paint in as you scroll
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const wipe = document.body.appendChild(document.createElement('div'));
-  wipe.className = 'wipe'; wipe.onanimationend = () => wipe.remove();
+  // Intro, once per visit: the brush circle is drawn, then the red dot fades in
+  let played = false;
+  try { played = sessionStorage.getItem('intro'); sessionStorage.setItem('intro', '1'); } catch (e) {}
+  if (!played) {
+    const intro = document.body.appendChild(document.createElement('div'));
+    intro.className = 'intro'; intro.setAttribute('aria-hidden', 'true');
+    intro.innerHTML = '<div><img class="ink" src="assets/intro-ink.png" alt=""><img class="dot" src="assets/intro-dot.png" alt=""></div>';
+    setTimeout(() => intro.remove(), 3400);
+  }
   const seen = new IntersectionObserver(all => all.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('painted'); seen.unobserve(e.target); }
   }), { threshold: .2 });
