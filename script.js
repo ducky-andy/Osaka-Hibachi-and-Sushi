@@ -87,16 +87,15 @@ if (list) {
   render();
 }
 
-// Banner slideshow
+// Banner slideshow: changes by itself
 const slides = document.querySelectorAll('.slides figure');
 if (slides.length) {
-  let now = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pause = document.getElementById('pause');
-  const go = step => { slides[now].classList.remove('on'); now = (now + step + slides.length) % slides.length; slides[now].classList.add('on'); };
-  const label = () => pause.textContent = playing ? 'Pause' : 'Play';
-  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
-  pause.onclick = () => { playing = !playing; label(); };
-  label(); setInterval(() => playing && go(1), 4500);
+  let now = 0;
+  setInterval(() => {
+    slides[now].classList.remove('on');
+    now = (now + 1) % slides.length;
+    slides[now].classList.add('on');
+  }, 4500);
 }
 // Brush kanji drifting down the background: the foods we serve
 const words = ['寿司','鉄板焼き','海老','牛肉','鶏肉','鮭','焼飯','焼きそば','鰻','蟹','野菜'];
