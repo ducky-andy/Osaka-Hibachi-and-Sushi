@@ -111,3 +111,13 @@ for (let i = 0; i < 7; i++) {
   const col = [0,1,2,3].map(k => words[(i * 3 + k) % words.length]).join('　');
   sky.insertAdjacentHTML('beforeend', `<span style="left:${i * 15 + 2}%;animation-duration:${38 + i % 3 * 12}s;animation-delay:-${i * 9}s">${col}</span>`);
 }
+
+// Brush animations: a red swipe opens each page; strokes paint in as you scroll
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const wipe = document.body.appendChild(document.createElement('div'));
+  wipe.className = 'wipe'; wipe.onanimationend = () => wipe.remove();
+  const seen = new IntersectionObserver(all => all.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('painted'); seen.unobserve(e.target); }
+  }), { threshold: .2 });
+  document.querySelectorAll('main h2, .enso, blockquote, .brush').forEach(el => { el.classList.add('paint'); seen.observe(el); });
+}
