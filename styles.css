@@ -1,59 +1,71 @@
-/* Palette taken from the logo */
-:root{--ink:#121111;--coal:#1d1b1a;--red:#c62f27;--gold:#d9a94a;--rice:#f3efe6}
+:root{--red:#c4201d;--gold:#e0b25a;--rice:#f7f2e8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--rice);font:17px/1.6 'Zen Kaku Gothic New',sans-serif}
-h1,h2,h3{font-family:'Shippori Mincho',serif;line-height:1.2}
-h2{font-size:1.8rem}
-a{color:var(--gold)}
-img{max-width:100%}
+body{margin:0;background:#000;color:var(--rice);font:17px/1.7 'Zen Kaku Gothic New',sans-serif}
+h1,h2,h3{font-family:'Yuji Syuku',serif;font-weight:400;line-height:1.15;margin:.3em 0}
+h1{font-size:clamp(2.6rem,7vw,5.2rem)}h2{font-size:clamp(2rem,4.5vw,3.2rem)}h3{font-size:1.5rem}
+a{color:var(--gold)}img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-/* Header */
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 5vw;background:var(--ink);border-bottom:2px solid var(--red)}
-header img{height:44px;display:block}
-nav{display:flex;gap:1.2rem}
-nav a{color:var(--rice);text-decoration:none}
-nav a[aria-current]{color:var(--gold);border-bottom:2px solid}
-section{max-width:1040px;margin:auto;padding:3.5rem 5vw}
-/* Hero */
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
-.hero h1{margin:0}
-.tag{font:700 1.7rem 'Shippori Mincho',serif;color:var(--gold)}
-.plate{width:min(320px,100%);aspect-ratio:1;border-radius:50%;border:12px solid var(--red);justify-self:center}
-.btn{display:inline-block;margin:.3rem 0;padding:.75rem 1.4rem;background:var(--red);border:2px solid var(--red);color:#fff;text-decoration:none;font-weight:700}
-.ghost{background:none;border-color:var(--gold);color:var(--gold)}
-/* Cards and photo grid */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
-.cards img{width:100%;max-width:260px;aspect-ratio:1;object-fit:cover}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
-.shot{padding:0;border:0;background:none;cursor:zoom-in}
-.shot img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block}
-.find{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem}
-iframe{width:100%;height:320px;border:0}
-/* Menu */
-input{width:100%;padding:.8rem;font:inherit;background:var(--coal);color:var(--rice);border:1px solid #555}
-#tabs{display:flex;gap:.5rem;overflow-x:auto;padding:1rem 0}
-#tabs button{white-space:nowrap;padding:.5rem 1rem;font:inherit;background:none;color:var(--rice);border:1px solid #555;cursor:pointer}
-#tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
-#list h2{border-bottom:1px solid var(--gold);margin-top:2rem}
-.item{display:flex;justify-content:space-between;gap:1rem;width:100%;padding:.8rem 0;font:inherit;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid #333;cursor:pointer}
-.item b{color:var(--gold)}
-.note{color:#bbb}
-/* Modal and lightbox */
-dialog{width:min(420px,92vw);background:var(--coal);color:var(--rice);border:1px solid var(--gold);text-align:center}
-dialog::backdrop{background:#000d}
-dialog img{width:100%}
-footer{text-align:center;padding:2.5rem 5vw;border-top:2px solid var(--red)}
-footer nav,footer p a{margin:0 .5rem}
-address{font-style:normal}
-@media(max-width:700px){.hero,.find{grid-template-columns:1fr}header{flex-direction:column;gap:.3rem}header img{height:36px}}
-/* Gallery */
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1rem 0}
-.chips button{padding:.5rem 1rem;font:inherit;background:none;color:var(--rice);border:1px solid #666;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
-#filters{justify-content:flex-start}
-.gallery{grid-template-columns:repeat(auto-fill,minmax(min(180px,45%),1fr));margin-top:1.5rem}
-.gallery .shot{position:relative;overflow:hidden;color:#fff;font:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.7rem 5vw;background:#000}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:12px;background:var(--red);-webkit-mask:url(assets/stroke.png) center/100% 100%;mask:url(assets/stroke.png) center/100% 100%}
+header img{height:46px}
+nav{display:flex;gap:1.4rem}nav a{color:var(--rice);text-decoration:none;font-weight:700}nav a[aria-current]{color:var(--gold)}
+section{max-width:1150px;margin:auto;padding:5rem 5vw}
+/* Brush stroke, painted left to right */
+.brush{display:block;width:min(340px,80%);height:34px;background:var(--red);-webkit-mask:url(assets/stroke.png) left/100% 100% no-repeat;mask:url(assets/stroke.png) left/100% 100% no-repeat;animation:paint 1.1s ease-out both}
+@keyframes paint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.brush{animation:none}}
+/* Hero: the truck comes first */
+.hero{position:relative;min-height:calc(100svh - 70px);display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#000d 70%,#000)}
+.herotext{position:relative;z-index:1;padding:2rem 5vw 3rem;text-shadow:0 2px 8px #000}
+.vert{position:absolute;z-index:1;right:3vw;top:6%;writing-mode:vertical-rl;font:2rem 'Yuji Syuku',serif;letter-spacing:.3em;background:var(--red);padding:1rem .5rem}
+.btn{display:inline-block;margin:.4rem .4rem 0 0;padding:.8rem 1.8rem;background:var(--red);border:2px solid var(--red);color:#fff;font:700 1rem 'Zen Kaku Gothic New',sans-serif;text-decoration:none;text-shadow:none;cursor:pointer;clip-path:polygon(2% 8%,100% 0,97% 92%,0 100%)}
+.ghost{background:#000a;border-color:var(--gold);color:var(--gold);clip-path:none}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.lead{font:1.6rem/1.5 'Yuji Syuku',serif;color:var(--gold)}
+.enso{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.enso::before{content:"";position:absolute;inset:0;background:var(--red);-webkit-mask:url(assets/enso.png) center/contain no-repeat;mask:url(assets/enso.png) center/contain no-repeat}
+.enso img{position:relative;width:64%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:1.5rem}
+.cards img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.band{max-width:none;padding-inline:max(5vw,calc(50% - 520px));background:repeating-radial-gradient(circle at 50% 100%,#000 0 11px,#1c0b0a 12px 13px) 0 0/70px 35px}
+iframe{width:100%;height:360px;border:0}
+.shot{position:relative;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:zoom-in;overflow:hidden}
+.shot img{width:100%;transition:transform .3s}.shot:hover img,.shot:focus-visible img{transform:scale(1.05)}
+.shot span{position:absolute;inset:auto 0 0;padding:1.5rem .5rem .4rem;background:linear-gradient(transparent,#000);text-align:left}
 .shot[hidden]{display:none}
-.gallery span{position:absolute;left:0;right:0;bottom:0;padding:.3rem;background:#000b;font-size:.85rem}
-.gallery img{transition:transform .25s}
-.gallery .shot:hover img,.gallery .shot:focus-visible img{transform:scale(1.06)}
+.masonry{columns:3 260px;column-gap:.8rem;margin-top:1.5rem}.masonry .shot{display:block;width:100%;margin-bottom:.8rem}.masonry .shot[hidden]{display:none}
+input{width:100%;padding:1rem;margin-top:1.5rem;font:inherit;background:#111;color:var(--rice);border:1px solid #555}
+#tabs,.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+#tabs button,.chips button{padding:.5rem 1rem;font:inherit;background:none;color:var(--rice);border:1px solid #666;cursor:pointer}
+#tabs button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#list h2{margin-top:3rem;color:var(--gold)}
+.item{display:flex;justify-content:space-between;gap:1rem;width:100%;padding:1rem 0;font:inherit;text-align:left;color:inherit;background:none;border:0;border-bottom:1px solid #333;cursor:pointer}
+.item small{display:block;color:#bbb}.item b{color:var(--gold)}
+em{font-style:normal;font-size:.75rem;background:var(--red);padding:0 .4rem}
+.note{color:#bbb}
+dialog{width:min(900px,94vw);background:#0b0b0b;color:var(--rice);border:2px solid var(--red);text-align:center}
+dialog::backdrop{background:#000e}dialog img{max-height:68vh;margin:auto}dialog .chips{justify-content:center}
+footer{text-align:center;padding:4rem 5vw 3rem;border-top:1px solid #333}footer img{width:220px;margin:auto}address{font-style:normal}
+.links{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+@media(max-width:750px){.story{grid-template-columns:1fr}.vert{font-size:1.2rem}header{justify-content:center}header img{height:36px}.hero{min-height:calc(100svh - 100px)}}
+
+body{background:#000}
+.kanji{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;font:clamp(3rem,6vw,5.5rem) 'Yuji Syuku',serif;color:#e8564f;opacity:.13}
+.kanji span{position:absolute;top:0;writing-mode:vertical-rl;white-space:nowrap;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-100%)}to{transform:translateY(100vh)}}
+@media(prefers-reduced-motion:reduce){.kanji span{animation:none}}
+.slides{position:relative;height:min(75vh,620px);background:#000}
+.slides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s}.slides figure.on{opacity:1}
+.slides img{width:100%;height:100%;object-fit:cover}
+.slides figcaption{position:absolute;left:5vw;bottom:4.5rem;font:2.4rem 'Yuji Syuku',serif;padding:.2rem 2.5rem;background:url(assets/stroke.png) 0 0/0 0;text-shadow:0 2px 8px #000}
+.ctl{position:absolute;left:5vw;bottom:1rem;display:flex;gap:.5rem}.ctl button{background:#000b;color:#fff;border:1px solid var(--gold);padding:.4rem 1rem;cursor:pointer}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-bottom:1.5rem}
+blockquote{margin:0;padding:1.5rem;background:#0b0b0bee;border-left:6px solid var(--red)}blockquote p{font:1.4rem/1.5 'Yuji Syuku',serif;margin-top:0}cite{color:var(--gold);font-style:normal}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+#list h2,#list>p{grid-column:1/-1}
+.item{flex-direction:column;justify-content:flex-start;gap:.3rem;padding:0 0 .8rem;background:#0d0d0d;border:1px solid #2a2a2a}
+.item img{width:100%;aspect-ratio:4/3;object-fit:cover}.item span,.item b{padding:0 .8rem}.item:hover{border-color:var(--red)}
+footer{position:relative;isolation:isolate}
+footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/shrine.svg) center bottom/min(1200px,140%) no-repeat;opacity:.16}
