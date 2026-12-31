@@ -129,7 +129,8 @@ header img{height:58px;padding:2px 6px}
 @media(max-width:750px){.slides{height:min(65vh,480px)}.slides figcaption{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){.slides figure{transition:none}}
 
-/* Call button in the top menu */
-header nav a.call{background:#c4201d;color:#fff;padding:.35rem 1rem;border-radius:4px}
-@media(max-width:400px){header nav{gap:.7rem}header nav a.call{padding:.3rem .7rem}}
+/* Red phone in the top menu */
 header nav{align-items:center}
+header nav a.call{display:flex;padding:.25rem}
+header nav a.call svg{width:1.7rem;height:1.7rem;fill:#e0302b}
+@media(max-width:400px){header nav{gap:.7rem}}
