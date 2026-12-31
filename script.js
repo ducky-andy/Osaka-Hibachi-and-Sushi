@@ -118,6 +118,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let played = false;
   try { played = sessionStorage.getItem('intro'); sessionStorage.setItem('intro', '1'); } catch (e) {}
   if (!played) {
+    document.documentElement.style.setProperty('--d', '1.7s');
     const intro = document.body.appendChild(document.createElement('div'));
     intro.className = 'intro'; intro.setAttribute('aria-hidden', 'true');
     intro.innerHTML = '<div><img class="ink" src="assets/intro-ink.png" alt=""><img class="dot" src="assets/intro-dot.png" alt=""></div>';
