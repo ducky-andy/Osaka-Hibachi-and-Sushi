@@ -71,12 +71,12 @@ footer{position:relative;isolation:isolate}
 footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/shrine.svg) center bottom/min(1200px,140%) no-repeat;opacity:.16}
 
 /* Painted motion */
-.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#000;animation:leave .6s 2.7s forwards}
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#000;animation:leave .4s 1.6s forwards}
 .intro div{position:relative;width:min(300px,70vw);aspect-ratio:1;background:#fff;border-radius:50%}
 .intro img{position:absolute;inset:4%;width:92%;height:92%}
 @property --sweep{syntax:'<angle>';inherits:false;initial-value:0deg}
-.intro .ink{-webkit-mask:conic-gradient(from 150deg,#000 var(--sweep),#0000 0);mask:conic-gradient(from 150deg,#000 var(--sweep),#0000 0);animation:draw 1.6s ease-in-out forwards}
-.intro .dot{opacity:0;animation:appear .8s 1.6s forwards}
+.intro .ink{-webkit-mask:conic-gradient(from 150deg,#000 var(--sweep),#0000 0);mask:conic-gradient(from 150deg,#000 var(--sweep),#0000 0);animation:draw .9s ease-in-out forwards}
+.intro .dot{opacity:0;animation:appear .5s .9s forwards}
 @keyframes draw{to{--sweep:360deg}}
 @keyframes appear{to{opacity:1}}
 @keyframes leave{to{opacity:0;visibility:hidden}}
@@ -102,3 +102,5 @@ footer small{display:block;text-align:center;margin-top:2.5rem}
 header img,footer .cols img{background:#fff;border-radius:6px}
 header img{height:58px;padding:2px 6px}
 @media(max-width:750px){header img{height:48px}.hero{min-height:calc(100svh - 115px)}}
+/* Truck name on one line at every width */
+.hero h1{white-space:nowrap;font-size:min(7.6vw,5.2rem)}

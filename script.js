@@ -121,7 +121,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const intro = document.body.appendChild(document.createElement('div'));
     intro.className = 'intro'; intro.setAttribute('aria-hidden', 'true');
     intro.innerHTML = '<div><img class="ink" src="assets/intro-ink.png" alt=""><img class="dot" src="assets/intro-dot.png" alt=""></div>';
-    setTimeout(() => intro.remove(), 3400);
+    setTimeout(() => intro.remove(), 2100);
   }
   const seen = new IntersectionObserver(all => all.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('painted'); seen.unobserve(e.target); }
